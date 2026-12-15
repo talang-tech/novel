@@ -42,13 +42,21 @@ CN_NUM = "零一二三四五六七八九十"
 
 
 def cn_number(n: int) -> str:
-    """数字转中文，用于章节标题。1→一, 11→十一, 23→二十三"""
+    """数字转中文，用于章节标题。1→一, 11→十一, 23→二十三, 110→一百一十"""
     if n <= 10:
         return CN_NUM[n]
     if n < 20:
         return "十" + (CN_NUM[n - 10] if n % 10 else "")
-    tens, ones = divmod(n, 10)
-    return CN_NUM[tens] + "十" + (CN_NUM[ones] if ones else "")
+    if n < 100:
+        tens, ones = divmod(n, 10)
+        return CN_NUM[tens] + "十" + (CN_NUM[ones] if ones else "")
+    hundreds, rest = divmod(n, 100)
+    s = CN_NUM[hundreds] + "百"
+    if rest == 0:
+        return s
+    if rest < 10:
+        return s + "零" + CN_NUM[rest]
+    return s + cn_number(rest)
 
 
 def volume_of(num: int) -> str:
